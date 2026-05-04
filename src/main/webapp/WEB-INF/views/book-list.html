@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+        lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quan ly sach</title>
+    <style>
+        .empty-msg { color: blue; font-style: italic;}
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th,td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<h2>Danh sach Sach</h2>
+<div th:ì="${successMessage}" th:text="${successMessage}" style="color: green; font-weight: bold; margin-bottom: 15px; padding: 10px; background-color: #e6ffed; border: 1px solid #b7ebc5;"></div>
+
+<form th:action ="@{/books}" method="get">
+    <input type="text" name="search" placeholder="Tim theo tieu de hoac tac gia">
+    <button type="submit">Tim kiem</button>
+    <a th:href="@{/books/add}">Them sach moi</a>
+</form>
+<div th:if="${#lists.isEmpty(books)}" class="empty-msg">Thu vien chua co cuon sach nao</div>
+<table th:if="${not#lists.isEmpty(books)}">
+    <thead>
+    <tr>
+        <th>STT</th>
+        <th>Tieu de</th>
+        <th>Tac gia</th>
+        <th>The loai</th>
+        <th>Nam XB</th>
+        <th>So Trang</th>
+        <th>Nha XB</th>
+        <th>Thao tac</th>
+
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book, iter: ${books}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.genre}"></td>
+        <td th:text="${book.year}"></td>
+        <td th:text="${book.pages}"></td>
+        <td th:text="${book.publisher}"></td>
+        <td>
+            <a th:href="@{/books/edit/{id}(id=${book.id})}">Sua</a>
+            <a th:href="@{/books/delete/{id}(id=${book.id})}" onclick ="return comfirm('Ban co chac chan muon xoa?')">Xoa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

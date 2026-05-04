@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+        lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thong tin sach</title>
+    <style>
+        .error {color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+<h2 th:text="${book.id == null ? 'Them Sach Moi' : 'Cap Nhat Sach'}"></h2>
+<form th:action="@{/books/save}" th:object="${book}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <div>
+        Tieu de: <input type="text" th:field="*{title}">
+        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </div><br>
+
+    <div>
+    Tac gia: <input type="text" th:field="*{author}">
+    <div class="error" th:if="${#fields.hasErrors('author')}"></div>
+        </div><br>
+    <div>
+        The loai:
+        <select th:field="*{genre}">
+            <option value="">--Chon--</option>
+            <option value="Khoa hoc">Khoa hoc</option>
+            <option value="Tieu thuyet">Tieu thuyet</option>
+            <option value="Lich su">Lich su</option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></div>
+    </div><br>
+
+    <div>
+        Nam XB: <input type="number" th:field="*{year}">
+        <div class="error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></div>
+    </div><br>
+
+    <div>
+        So Trang: <input type="number" th:field="*{pages}">
+        <div class="error" th:if="${#fields.hasErrors('pages')}" th:errors="*{pages}"></div>
+    </div><br>
+
+    <div>
+        Nha XB: <input type="text" th:field="*{publisher}">
+        <div class="error" th:if="${#fields.hasErrors('publisher')}" th:errors="*{publisher}"></div>
+    </div><br>
+
+    <button type="submit">Luu lai</button>
+    <a th:href ="@{/books}">Huy bo</a>
+</form>
+</body>
+</html>
